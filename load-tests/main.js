@@ -11,7 +11,7 @@
 //   SCENARIO=all        browse + checkout + webhook + results     [full round]
 //
 // Example:
-//   k6 run -e SCENARIO=browse -e BASE_URL=https://chin-idol.vercel.app main.js
+//   k6 run -e SCENARIO=browse -e BASE_URL=https://www.chinamericanidol.com main.js
 //
 // See load-tests/README.md for the full workflow (seed → prepare → run).
 
