@@ -28,8 +28,13 @@ export default function SiteHeader() {
             <Image
               src="/images/logo.png"
               alt="Chin American Idol"
-              width={88}
-              height={86}
+              // Source is 957×692 (ratio ~1.383). Size the generated image to
+              // 2× the rendered height (86px → 172px tall) with the correct
+              // aspect ratio so it stays crisp on retina; bump quality since
+              // the default 75 softens the logo's fine edges/text.
+              width={238}
+              height={172}
+              quality={90}
               className="h-[70px] sm:h-[86px] w-auto"
               priority
             />
