@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-chrome/35 bg-gradient-to-b from-[#060729] to-[#17183f] text-white">
+    <footer className="border-t border-chrome/35 bg-[#17150f] text-white">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-32 py-16 flex flex-col lg:flex-row lg:items-start justify-between gap-12">
         <div>
           <h2 className="font-display text-[32px] leading-none text-white uppercase">
@@ -45,19 +45,19 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Built-by credit — VBX Web Services: cream hornbill mark + live text on the dark footer */}
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-32 pb-10 flex items-center justify-center gap-2.5">
-        <span className="font-body text-[14px] text-[#EAE3D4]/70">Built by</span>
+      {/* Built-by credit — VBX Web Services: white hornbill mark + live text, left-aligned */}
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-32 pb-10 flex items-center justify-start gap-2.5">
+        <span className="font-body text-[14px] text-white/70">Built by</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/vbx-mark-cream.svg"
+          src="/images/vbx-mark-white.svg"
           alt=""
           aria-hidden="true"
           width={22}
           height={25}
           className="h-6 w-auto"
         />
-        <span className="font-body text-[15px] font-semibold tracking-wide text-[#EAE3D4]">
+        <span className="font-body text-[15px] font-semibold tracking-wide text-white">
           VBX Web Services
         </span>
       </div>
