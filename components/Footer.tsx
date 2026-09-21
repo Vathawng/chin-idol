@@ -44,6 +44,21 @@ export default function Footer() {
           </p>
         </div>
       </div>
+
+      {/* Built-by credit — VBX Web Services (burgundy lockup for the light footer) */}
+      <div className="border-t border-chrome/35">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-32 py-6 flex items-center justify-center gap-3">
+          <span className="font-body text-[14px] text-ink/55">Built by</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/vbx-horizontal-burgundy.svg"
+            alt="VBX Web Services"
+            width={150}
+            height={70}
+            className="w-[140px] h-auto"
+          />
+        </div>
+      </div>
     </footer>
   );
 }
