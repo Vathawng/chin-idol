@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-32 pt-16 pb-12">
         {/* Brand + navigation */}
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm">
+          <div className="flex items-center gap-4">
             <Image
               src="/images/logo.png"
               alt="Chin American Idol"
@@ -21,8 +21,8 @@ export default function Footer() {
               height={127}
               className="h-16 w-auto"
             />
-            <p className="mt-5 font-body text-[15px] leading-relaxed text-[#EAE3D4]/75">
-              Celebrating the voices of Chin State, Myanmar — one vote at a time.
+            <p className="font-body text-[14px] text-[#EAE3D4]/60">
+              © {new Date().getFullYear()} Chin American Idol
             </p>
           </div>
 
@@ -47,26 +47,21 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Credit + legal */}
-        <div className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="font-body text-[13px] text-[#EAE3D4]/60">Built by</span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/vbx-mark-white.svg"
-              alt=""
-              aria-hidden="true"
-              width={20}
-              height={23}
-              className="h-[22px] w-auto"
-            />
-            <span className="font-body text-[14px] font-semibold tracking-wide text-white">
-              VBX Web Services
-            </span>
-          </div>
-          <p className="font-body text-[13px] text-[#EAE3D4]/55">
-            © {new Date().getFullYear()} Chin American Idol
-          </p>
+        {/* Built-by credit — chin-dictionary layout, coloured to the footer's cream text */}
+        <div className="mt-14 flex items-center gap-[9px]">
+          <span className="font-body text-[14px] font-normal text-[#EAE3D4]/60">Built by</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/vbx-mark-cream.svg"
+            alt=""
+            aria-hidden="true"
+            width={20}
+            height={22}
+            className="h-[30px] w-auto"
+          />
+          <span className="font-body text-[14px] font-semibold tracking-[-0.07px] text-[#EAE3D4]/90">
+            VBX Web Services
+          </span>
         </div>
       </div>
     </footer>
