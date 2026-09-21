@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Poppins } from "next/font/google";
+// Geist matches the VBX build-credit lettering used on chin-dictionary.
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
@@ -28,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${anton.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${anton.variable} ${poppins.variable} ${GeistSans.variable}`}>
       <body className="font-body bg-white text-ink min-h-screen flex flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>
