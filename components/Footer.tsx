@@ -11,38 +11,39 @@ export default function Footer() {
   return (
     <footer className="border-t border-chrome/35 bg-[#17150f] text-white">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-32 pt-16 pb-12">
-        {/* Brand: logo + copyright */}
-        <div className="flex items-center gap-4">
-          <Image
-            src="/images/logo.png"
-            alt="Chin American Idol"
-            width={176}
-            height={127}
-            className="h-16 w-auto"
-          />
-          <p className="font-body text-[18px] text-[#EAE3D4]/75">
-            © {new Date().getFullYear()} Chin American Idol
-          </p>
+        {/* Brand (logo + copyright) with the page links aligned on the right */}
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <Image
+              src="/images/logo.png"
+              alt="Chin American Idol"
+              width={176}
+              height={127}
+              className="h-16 w-auto"
+            />
+            <p className="font-body text-[18px] text-[#EAE3D4]/75">
+              © {new Date().getFullYear()} Chin American Idol
+            </p>
+          </div>
+
+          <nav className="flex gap-8">
+            {NAV.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="font-body text-[13px] uppercase tracking-[0.14em] text-[#EAE3D4]/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         {/* Cream divider */}
         <div className="mt-8 border-t border-[#EAE3D4]/25" />
 
-        {/* Navigation — stacked on mobile, horizontal on larger screens */}
-        <nav className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-10">
-          {NAV.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="font-body text-[13px] uppercase tracking-[0.14em] text-[#EAE3D4]/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
         {/* Inquiries */}
-        <p className="mt-6 font-body text-[15px] text-[#EAE3D4]/75">
+        <p className="mt-8 font-body text-[15px] text-[#EAE3D4]/75">
           For inquiries, please contact{" "}
           <a
             href="mailto:cyona@info.org"
@@ -54,7 +55,7 @@ export default function Footer() {
 
         {/* Built-by credit — chin-dictionary layout + Geist, coloured to the footer's cream text */}
         <div
-          className="mt-14 flex items-center gap-[9px]"
+          className="mt-8 flex items-center gap-[9px]"
           style={{ fontFamily: "var(--font-geist-sans)" }}
         >
           <span className="text-[14px] font-normal text-[#EAE3D4]/60">Built by</span>
