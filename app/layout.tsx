@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Poppins } from "next/font/google";
 // Geist matches the VBX build-credit lettering used on chin-dictionary.
 import { GeistSans } from "geist/font/sans";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
@@ -35,6 +36,7 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
