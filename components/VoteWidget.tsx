@@ -61,7 +61,7 @@ export default function VoteWidget({
         <h3 className="font-display text-[22px] leading-none text-ink uppercase mb-3">
           Voting Closed
         </h3>
-        <p className="font-body text-[14px] text-ink/60">
+        <p className="font-body text-[14px] text-ink/70">
           {votingStatus.nextRound
             ? `Voting for "${votingStatus.nextRound.name}" opens ${formatDate(
                 votingStatus.nextRound.opens_at
@@ -77,10 +77,10 @@ export default function VoteWidget({
       <h3 className="font-display text-[22px] leading-none text-ink uppercase mb-1">
         Vote for {contestantName}
       </h3>
-      <p className="font-body text-[14px] text-ink/60 mb-1">
+      <p className="font-body text-[14px] text-ink/70 mb-1">
         ${pricePerVote.toFixed(2)} per vote · no limit on how many you cast
       </p>
-      <p className="font-body text-[12px] text-ink/40 mb-5">
+      <p className="font-body text-[12px] text-ink/70 mb-5">
         {votingStatus.round.name} closes {formatDate(votingStatus.round.closes_at)}.
       </p>
 
@@ -122,7 +122,7 @@ export default function VoteWidget({
         >
           +
         </button>
-        <span className="ml-auto font-body text-[14px] text-ink/60">
+        <span className="ml-auto font-body text-[14px] text-ink/70">
           Total:{" "}
           <span className="font-bold text-[#8a2532]">
             ${(qty * pricePerVote).toFixed(2)}
@@ -141,7 +141,7 @@ export default function VoteWidget({
           ? "Redirecting to secure checkout…"
           : `Vote ${qty} time${qty > 1 ? "s" : ""} — checkout with Stripe`}
       </button>
-      <p className="text-center font-body text-[12px] text-ink/40 mt-3">
+      <p className="text-center font-body text-[12px] text-ink/70 mt-3">
         No account needed. Payments are processed securely by Stripe.
       </p>
     </div>

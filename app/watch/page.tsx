@@ -12,7 +12,7 @@ export default function WatchPage() {
             LIVE NOW
           </span>
         )}
-        <p className="font-display text-[14px] tracking-widest text-ink/50 uppercase">
+        <p className="font-display text-[14px] tracking-widest text-ink/70 uppercase">
           Chin American Idol
         </p>
       </div>
@@ -20,7 +20,7 @@ export default function WatchPage() {
         Watch The Show
       </h1>
       <LiveStreamPlayer />
-      <p className="font-body text-[14px] text-ink/60 mt-6">
+      <p className="font-body text-[14px] text-ink/70 mt-6">
         {IS_LIVE
           ? "Streaming now — vote for your favorite while you watch."
           : "Not currently live. Check back at showtime, or catch up on the latest episode above."}

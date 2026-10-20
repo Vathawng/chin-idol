@@ -53,9 +53,9 @@ export default async function HomePage() {
               </ScrollReveal>
               <ScrollReveal delay={120}>
                 <p className="font-body text-[16px] text-white mt-4 leading-relaxed">
-                  Every voice from the hills deserves a stage. Register free,
-                  then vote as many times as you like for your favorite
-                  performer.
+                  Every voice from the hills deserves a stage. Back your
+                  favorite performer — $1 a vote, no sign-up required, and
+                  vote as many times as you like.
                 </p>
               </ScrollReveal>
               <ScrollReveal delay={240}>

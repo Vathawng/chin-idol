@@ -9,7 +9,7 @@ export default function VoteSuccessPage() {
       <h1 className="font-display text-[32px] leading-none text-ink uppercase mb-3">
         Vote Counted!
       </h1>
-      <p className="font-body text-[16px] text-ink/60 mb-8">
+      <p className="font-body text-[16px] text-ink/70 mb-8">
         Thank you for supporting Chin American Idol. Your vote has been
         recorded.
       </p>

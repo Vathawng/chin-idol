@@ -29,7 +29,7 @@ export default async function ContestantPage({ params }: { params: { id: string 
       </div>
 
       <div className="md:col-span-3">
-        <p className="font-display text-[14px] tracking-widest text-ink/50 uppercase mb-3">
+        <p className="font-display text-[14px] tracking-widest text-ink/70 uppercase mb-3">
           {contestant.hometown}
         </p>
         <h1 className="font-display text-[40px] sm:text-[48px] leading-none text-ink uppercase mb-4">

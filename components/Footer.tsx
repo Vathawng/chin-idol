@@ -7,6 +7,12 @@ const NAV = [
   { label: "Contestants", href: "/#contestants" },
 ];
 
+const LEGAL = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Refund Policy", href: "/refunds" },
+];
+
 export default function Footer() {
   return (
     <footer className="border-t border-chrome/35 bg-[#17150f] text-white">
@@ -52,6 +58,19 @@ export default function Footer() {
             cyona@info.org
           </a>
         </p>
+
+        {/* Legal */}
+        <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {LEGAL.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="font-body text-[13px] text-[#EAE3D4]/75 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:text-white"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
         {/* Built-by credit — chin-dictionary layout + Geist, coloured to the footer's cream text */}
         <div
