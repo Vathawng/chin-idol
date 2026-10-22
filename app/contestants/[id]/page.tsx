@@ -27,8 +27,15 @@ export default async function ContestantPage({ params }: { params: { id: string 
           <PersonPhoto src={contestant.image_url} name={contestant.name} />
         </div>
         <div className="bio">
-          <p className="place">{contestant.hometown}</p>
+          {contestant.us_hometown && <p className="place">{contestant.us_hometown}</p>}
           <h1>{contestant.name}</h1>
+          {contestant.hometown && (
+            <p className="funfact">
+              <span className="ff-ico" aria-hidden="true">⛰</span>
+              <span className="ff-label">Hometown in Chin State</span>
+              <b>{contestant.hometown}</b>
+            </p>
+          )}
           <p className="text">{contestant.bio}</p>
           <VoteWidget
             contestantId={contestant.id}

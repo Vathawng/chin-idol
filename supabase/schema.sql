@@ -5,7 +5,8 @@
 create table if not exists contestants (
   id uuid primary key default gen_random_uuid(),
   name text not null,
-  hometown text not null,
+  hometown text not null,              -- Chin homeland hometown (fun fact)
+  us_hometown text,                    -- US hometown (used to group the roster)
   bio text not null default '',
   image_url text not null default '',
   sort_order int not null default 0,

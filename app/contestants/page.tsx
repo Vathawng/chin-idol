@@ -15,11 +15,12 @@ export const metadata: Metadata = {
 export default async function ContestantsPage() {
   const contestants = await getContestants();
 
-  // Group by hometown, preserving the sort_order the query returned.
+  // Categorize by US hometown. Until that data is added in Supabase we fall
+  // back to the Chin homeland hometown so the roster still reads as grouped.
   const order: string[] = [];
   const groups: Record<string, Contestant[]> = {};
   for (const c of contestants) {
-    const key = c.hometown || "Chin State";
+    const key = c.us_hometown || c.hometown || "To be announced";
     if (!groups[key]) {
       groups[key] = [];
       order.push(key);
@@ -34,9 +35,8 @@ export default async function ContestantsPage() {
           <span className="eyebrow">2025 Season</span>
           <h1>The Contestants</h1>
           <p>
-            {contestants.length} {contestants.length === 1 ? "voice" : "voices"} across{" "}
-            {order.length} {order.length === 1 ? "hometown" : "hometowns"}, grouped by where they call home in
-            Chin State.
+            {contestants.length} {contestants.length === 1 ? "voice" : "voices"}, grouped by hometown. Tap a
+            performer to cast your vote.
           </p>
         </ScrollReveal>
       </section>

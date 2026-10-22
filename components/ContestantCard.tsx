@@ -17,7 +17,9 @@ export default function ContestantCard({
       </Link>
       <div className="meta">
         <span className="nm">{contestant.name}</span>
-        {showHometown && <span className="ht">{contestant.hometown}</span>}
+        {showHometown && (
+          <span className="ht">{contestant.us_hometown || contestant.hometown}</span>
+        )}
       </div>
       <Link href={href} className="btn btn-vote">
         Vote Now

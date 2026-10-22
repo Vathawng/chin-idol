@@ -5,7 +5,11 @@
 export type Contestant = {
   id: string;
   name: string;
+  // Chin homeland hometown (e.g. "Falam, Chin State") — shown as a fun fact.
   hometown: string;
+  // US hometown (e.g. "Indianapolis, Indiana") — used to group the roster.
+  // Optional until the column + data exist in Supabase.
+  us_hometown?: string | null;
   bio: string;
   image_url: string;
 };
