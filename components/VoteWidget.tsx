@@ -57,11 +57,9 @@ export default function VoteWidget({
 
   if (!votingStatus.open) {
     return (
-      <div className="card-border rounded-lg p-6 sm:p-7">
-        <h3 className="font-display text-[22px] leading-none text-ink uppercase mb-3">
-          Voting Closed
-        </h3>
-        <p className="font-body text-[14px] text-ink/70">
+      <div className="widget">
+        <h3>Voting Closed</h3>
+        <p className="closed-note">
           {votingStatus.nextRound
             ? `Voting for "${votingStatus.nextRound.name}" opens ${formatDate(
                 votingStatus.nextRound.opens_at
@@ -73,37 +71,33 @@ export default function VoteWidget({
   }
 
   return (
-    <div className="card-border rounded-lg p-6 sm:p-7">
-      <h3 className="font-display text-[22px] leading-none text-ink uppercase mb-1">
-        Vote for {contestantName}
-      </h3>
-      <p className="font-body text-[14px] text-ink/70 mb-1">
+    <div className="widget" aria-label={`Vote for ${contestantName}`}>
+      <h3>Vote for {contestantName}</h3>
+      <p className="price">
         ${pricePerVote.toFixed(2)} per vote · no limit on how many you cast
       </p>
-      <p className="font-body text-[12px] text-ink/70 mb-5">
-        {votingStatus.round.name} closes {formatDate(votingStatus.round.closes_at)}.
+      <p className="closes">
+        {votingStatus.round.name} closes {formatDate(votingStatus.round.closes_at)}
       </p>
 
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="presets">
         {presets.map((p) => (
           <button
             key={p}
+            type="button"
             onClick={() => setQty(p)}
-            className={`rounded-pill px-4 py-2 font-body font-bold text-[14px] transition-colors ${
-              qty === p
-                ? "btn-maroon text-white"
-                : "card-border text-ink/70 hover:border-[#8a2532]"
-            }`}
+            className={`preset${qty === p ? " on" : ""}`}
           >
             {p} vote{p > 1 ? "s" : ""}
           </button>
         ))}
       </div>
 
-      <div className="flex items-center gap-3 mb-6">
+      <div className="stepper">
         <button
+          type="button"
+          className="step"
           onClick={() => setQty((q) => Math.max(1, q - 1))}
-          className="h-10 w-10 rounded-full card-border text-ink text-lg hover:border-[#8a2532] transition-colors"
           aria-label="Decrease votes"
         >
           −
@@ -113,37 +107,33 @@ export default function VoteWidget({
           min={1}
           value={qty}
           onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))}
-          className="w-20 text-center card-border rounded-md py-2 font-body font-bold text-ink focus:outline-none focus:border-[#8a2532] transition-colors"
+          aria-label="Number of votes"
         />
         <button
+          type="button"
+          className="step"
           onClick={() => setQty((q) => q + 1)}
-          className="h-10 w-10 rounded-full card-border text-ink text-lg hover:border-[#8a2532] transition-colors"
           aria-label="Increase votes"
         >
           +
         </button>
-        <span className="ml-auto font-body text-[14px] text-ink/70">
-          Total:{" "}
-          <span className="font-bold text-[#8a2532]">
-            ${(qty * pricePerVote).toFixed(2)}
-          </span>
+        <span className="total">
+          Total: <b>${(qty * pricePerVote).toFixed(2)}</b>
         </span>
       </div>
 
-      {error && <p className="font-body text-sm text-[#8a2532] mb-4">{error}</p>}
+      {error && (
+        <p className="price" style={{ color: "var(--red)", marginBottom: 14 }}>
+          {error}
+        </p>
+      )}
 
-      <button
-        onClick={handleVote}
-        disabled={loading}
-        className="btn-maroon w-full rounded-pill h-11 font-body font-bold text-[16px] text-white disabled:opacity-60 disabled:cursor-not-allowed"
-      >
+      <button onClick={handleVote} disabled={loading} className="btn btn-vote go">
         {loading
           ? "Redirecting to secure checkout…"
           : `Vote ${qty} time${qty > 1 ? "s" : ""} — checkout with Stripe`}
       </button>
-      <p className="text-center font-body text-[12px] text-ink/70 mt-3">
-        No account needed. Payments are processed securely by Stripe.
-      </p>
+      <p className="fine">No account needed. Payments are processed securely by Stripe.</p>
     </div>
   );
 }

@@ -6,112 +6,69 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
-  { label: "HOME", href: "/" },
-  { label: "LIVE", href: "/watch" },
-  { label: "CONTESTANTS", href: "/#contestants" },
+  { label: "Home", href: "/", live: false },
+  { label: "Live", href: "/watch", live: true },
+  { label: "Contestants", href: "/contestants", live: false },
 ];
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
-    <header
-      className={`${isHome ? "absolute top-0 inset-x-0" : "sticky top-0"} z-40 ${
-        !isHome || menuOpen ? "bg-gradient-to-r from-[#060729] to-[#17183f]" : ""
-      }`}
-    >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-32 h-[110px] flex items-center justify-between">
-        <div className="flex items-center gap-16">
-          <Link href="/" className="block shrink-0" onClick={() => setMenuOpen(false)}>
-            <Image
-              src="/images/logo.png"
-              alt="Chin American Idol"
-              // Source is 957×692 (ratio ~1.383). Size the generated image to
-              // 2× the rendered height (86px → 172px tall) with the correct
-              // aspect ratio so it stays crisp on retina; bump quality since
-              // the default 75 softens the logo's fine edges/text.
-              width={238}
-              height={172}
-              quality={90}
-              className="h-[70px] sm:h-[86px] w-auto"
-              priority
-            />
-          </Link>
-          <nav className="hidden md:flex items-center gap-12">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="font-body font-bold text-[16px] text-white hover:text-chrome transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+    <header className="site-header">
+      <nav className="nav wrap" aria-label="Primary">
+        <Link href="/" className="brand" onClick={() => setMenuOpen(false)} aria-label="Chin American Idol home">
+          <Image src="/images/logo.png" alt="Chin American Idol" width={238} height={172} quality={90} priority />
+          <span>Chin American Idol</span>
+        </Link>
+
+        <div className="nav-links">
+          {NAV_LINKS.map((link) => (
+            <Link key={link.label} href={link.href} className={isActive(link.href) ? "on" : undefined}>
+              {link.label}
+              {link.live && <span className="dot" aria-hidden="true" />}
+            </Link>
+          ))}
         </div>
 
-        {/* Desktop right side */}
-        <div className="hidden md:flex items-center gap-6">
-          <Link
-            href="/#contestants"
-            className="btn-maroon rounded-pill px-6 py-2 font-body font-bold text-[16px] text-white"
-          >
-            Vote
-          </Link>
-        </div>
+        <Link href="/contestants" className="btn btn-vote nav-vote">
+          Vote Now
+        </Link>
 
-        {/* Mobile hamburger */}
         <button
-          onClick={() => setMenuOpen((v) => !v)}
+          className="hamburger"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="md:hidden flex flex-col justify-center items-center gap-1.5 h-10 w-10"
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((v) => !v)}
         >
-          <span
-            className={`block h-0.5 w-7 bg-white transition-transform duration-200 ${
-              menuOpen ? "translate-y-2 rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-7 bg-white transition-opacity duration-200 ${
-              menuOpen ? "opacity-0" : "opacity-100"
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-7 bg-white transition-transform duration-200 ${
-              menuOpen ? "-translate-y-2 -rotate-45" : ""
-            }`}
-          />
+          <span />
+          <span />
+          <span />
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile menu panel */}
-      {menuOpen && (
-        <div className="md:hidden px-6 pb-8 pt-2">
-          <nav className="flex flex-col gap-5">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="font-body font-bold text-[18px] text-white hover:text-chrome transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="h-px w-full bg-white/20 my-1" />
+      <div className={`mobile-menu${menuOpen ? " open" : ""}`} id="mobile-menu">
+        <div className="wrap">
+          {NAV_LINKS.map((link) => (
             <Link
-              href="/#contestants"
+              key={link.label}
+              href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="btn-maroon rounded-pill px-6 py-3 font-body font-bold text-[16px] text-white text-center"
+              className={isActive(link.href) ? "on" : undefined}
             >
-              Vote
+              {link.label}
             </Link>
-          </nav>
+          ))}
+          <Link href="/contestants" className="btn btn-vote" onClick={() => setMenuOpen(false)}>
+            Vote Now
+          </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 }

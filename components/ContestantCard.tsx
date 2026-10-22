@@ -2,25 +2,25 @@ import Link from "next/link";
 import PersonPhoto from "./PersonPhoto";
 import type { Contestant } from "@/lib/contestants";
 
-export default function ContestantCard({ contestant }: { contestant: Contestant }) {
+export default function ContestantCard({
+  contestant,
+  showHometown = true,
+}: {
+  contestant: Contestant;
+  showHometown?: boolean;
+}) {
+  const href = `/contestants/${contestant.id}`;
   return (
-    <div className="w-[260px]">
-      <Link href={`/contestants/${contestant.id}`} className="block">
-        <PersonPhoto
-          src={contestant.image_url}
-          name={contestant.name}
-          className="w-[260px] h-[325px]"
-        />
+    <div className="card">
+      <Link href={href} aria-label={`View ${contestant.name}`}>
+        <PersonPhoto src={contestant.image_url} name={contestant.name} />
       </Link>
-      <h3 className="font-display text-[24px] leading-none text-ink uppercase mt-4">
-        {contestant.name}
-      </h3>
-      <p className="font-body text-[16px] text-ink mt-2">{contestant.hometown}</p>
-      <Link
-        href={`/contestants/${contestant.id}`}
-        className="btn-maroon inline-flex items-center justify-center rounded-pill h-8 w-24 mt-4 font-body font-bold text-[16px] text-white"
-      >
-        Vote
+      <div className="meta">
+        <span className="nm">{contestant.name}</span>
+        {showHometown && <span className="ht">{contestant.hometown}</span>}
+      </div>
+      <Link href={href} className="btn btn-vote">
+        Vote Now
       </Link>
     </div>
   );

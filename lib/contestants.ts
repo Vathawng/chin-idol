@@ -17,11 +17,12 @@ export type PanelMember = {
   image_url: string;
 };
 
+// Confirmed judges. Honey Khuaitizuu and Rachel Hniang have no photo yet, so
+// their image_url is empty and PersonPhoto falls back to their initials.
 export const MOCK_PANEL: PanelMember[] = [
+  { id: "honey-khuaitizuu", name: "Honey Khuaitizuu", role: "Judge", image_url: "" },
   { id: "van-ceu-uk", name: "Van Ceu Uk", role: "Judge", image_url: "https://gwninjlduynvebcjongy.supabase.co/storage/v1/object/public/contestant-photo/panel/van-ceu-uk.jpg" },
-  { id: "esther-van-hnem-sung", name: "Esther Van Hnem Sung", role: "Judge", image_url: "https://gwninjlduynvebcjongy.supabase.co/storage/v1/object/public/contestant-photo/panel/esther-van-hnem-sung.jpg" },
-  { id: "simon-ci-lian", name: "Simon Ci Lian", role: "Judge", image_url: "https://gwninjlduynvebcjongy.supabase.co/storage/v1/object/public/contestant-photo/panel/simon-ci-lian.jpg" },
-  { id: "steven-cung-bik", name: "Steven Cung Bik", role: "Host", image_url: "https://gwninjlduynvebcjongy.supabase.co/storage/v1/object/public/contestant-photo/panel/steven-cung-bik.jpg" },
+  { id: "rachel-hniang", name: "Rachel Hniang", role: "Judge", image_url: "" },
 ];
 
 const PRICE_PER_VOTE_USD = 1;

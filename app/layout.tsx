@@ -22,7 +22,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Chin American Idol | Vote for Your Favorite Voice",
   description:
-    "Chin American Idol is a singing competition spotlighting vocal talent from Chin State, Myanmar. Register, watch, and vote for your favorite contestant.",
+    "Chin American Idol is a singing competition spotlighting vocal talent from Chin State, Myanmar. Watch live and vote for your favorite contestant.",
 };
 
 export default function RootLayout({
@@ -32,7 +32,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${anton.variable} ${poppins.variable} ${GeistSans.variable}`}>
-      <body className="font-body bg-white text-ink min-h-screen flex flex-col">
+      <body className="font-body min-h-screen flex flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -1,9 +1,5 @@
-"use client";
-
-import { useRef } from "react";
+import Link from "next/link";
 import ContestantCard from "./ContestantCard";
-import ScrollRow, { type ScrollRowHandle } from "./ScrollRow";
-import ScrollArrows from "./ScrollArrows";
 import ScrollReveal from "./ScrollReveal";
 import type { Contestant } from "@/lib/contestants";
 
@@ -12,29 +8,28 @@ export default function ContestantsSection({
 }: {
   contestants: Contestant[];
 }) {
-  const scrollRef = useRef<ScrollRowHandle>(null);
+  const teaser = contestants.slice(0, 8);
 
   return (
-    <div>
+    <>
       <ScrollReveal>
-        <div className="flex items-end justify-between mb-10">
-          <h2 className="font-display text-[32px] leading-none text-ink uppercase">
-            Meet The Contestants
-          </h2>
-          <ScrollArrows targetRef={scrollRef} />
+        <div className="sec-head">
+          <div>
+            <h2 className="sec">Meet the Contestants</h2>
+            <p>Voices from across Chin State. Tap a performer to cast your vote.</p>
+          </div>
+          <Link href="/contestants" className="link">
+            See all contestants <span className="ar" aria-hidden="true">→</span>
+          </Link>
         </div>
       </ScrollReveal>
-      <ScrollRow ref={scrollRef}>
-        {contestants.map((c, i) => (
-          <ScrollReveal
-            key={c.id}
-            delay={i * 100}
-            className={`shrink-0 ${i === contestants.length - 1 ? "snap-end" : "snap-start"}`}
-          >
+      <div className="grid">
+        {teaser.map((c, i) => (
+          <ScrollReveal key={c.id} delay={i * 55}>
             <ContestantCard contestant={c} />
           </ScrollReveal>
         ))}
-      </ScrollRow>
-    </div>
+      </div>
+    </>
   );
 }
