@@ -1,0 +1,45 @@
+name: self-heal
+
+# Autonomous detection + recovery for the live site.
+# - schedule: backstop check every 5 min (GitHub's minimum; can be delayed).
+# - repository_dispatch: fired by the uptime monitor for near-instant response.
+# - workflow_dispatch: manual run, with an optional dry-run.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  repository_dispatch:
+    types: [health-failure]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Detect only, do not roll back / fail over"
+        type: boolean
+        default: false
+
+# Never let two heal runs act at once.
+concurrency:
+  group: self-heal
+  cancel-in-progress: false
+
+jobs:
+  heal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Detect & self-heal
+        env:
+          HEALTH_URL: ${{ vars.HEALTH_URL }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          EDGE_CONFIG_ID: ${{ secrets.EDGE_CONFIG_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_TO: ${{ vars.ALERT_TO }}
+          ALERT_FROM: ${{ vars.ALERT_FROM }}
+          ROLLBACK_MAX_AGE_HOURS: ${{ vars.ROLLBACK_MAX_AGE_HOURS }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: node scripts/self-heal.mjs
