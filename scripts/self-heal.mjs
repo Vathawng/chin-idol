@@ -105,8 +105,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
   if (!VERCEL_TOKEN || !PROJECT_ID) {
-    console.error("Missing VERCEL_TOKEN / VERCEL_PROJECT_ID — cannot self-heal.");
-    process.exit(1);
+    // Not wired up yet (no Vercel secrets). Skip cleanly instead of failing,
+    // so an unconfigured install doesn't spam failure emails every run.
+    log("Self-heal not configured (no VERCEL_TOKEN / VERCEL_PROJECT_ID) — skipping.");
+    return;
   }
 
   const { failing, results } = await confirmFailure();
